@@ -6,7 +6,7 @@ vet_dose_compliance_check.py — 宠医专科给药安全与人药兽用合规�
 常见犬猫绝对禁忌成分红牌库、兽药批准文号正则校验及“超范围使用人用药必须核查农业农村部急需目录
 并由执业兽医签字知情同意”强制红牌预警。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/vet_dose_compliance_check.py --demo
@@ -21,7 +21,7 @@ import re
 import sys
 from typing import Any, Dict, List, Optional
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 BSA_K_FACTORS = {
     "dog": 10.1,
@@ -318,7 +318,7 @@ def evaluate_batch(prescriptions: List[Dict[str, Any]]) -> Dict[str, Any]:
         },
         "results": results,
         "compliance_notice": "超范围使用人用药必须核查农业农村部急需目录并由执业兽医签字知情同意；所有处方须经本院注册执业兽医师最终签字生效。",
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

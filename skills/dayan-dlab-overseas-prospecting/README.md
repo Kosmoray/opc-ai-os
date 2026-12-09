@@ -19,12 +19,11 @@
 支持在 **腾讯 WorkBuddy / SkillHub**、**豆包工作（Doubao Work）**、**Claude Code**、**Codex CLI**、**Cursor** 等兼容 `SKILL.md` 的智能体环境中安装：
 
 ```bash
+npx -y skills add Kosmoray/opc-ai-os --skill dayan-dlab-overseas-prospecting
+# Or via Tencent SkillHub:
 skillhub install dayan-dlab-overseas-prospecting
 ```
 
-## 企业 AI 全案落地联系（Speed Dial #1）
+## License & Attribution
 
-若贵司希望进一步落地 **德英澳牙科技工所试单开发、英文医技处方单(Rx)自动审单防返修与HIPAA/GDPR口扫数据脱敏归档**（对应明码标价标准产品：**AI找客宝 + 兜错型企业知识库（¥29,800 标准盒）**）、一把手付费首诊或业务团队分岗位 AI 实操内训：
-- 🌐 官网与公开作品集：[https://dayanqianji.com/](https://dayanqianji.com/)
-- 📋 90 秒企业 AI 落地初筛：[https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0](https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0)
-- 📞 商务合作微信 / 电话：`18628016927`（备注：SkillHub）
+MIT License · Keyang Lei · Dayan Systems (Chengdu) · [https://dayanqianji.com/](https://dayanqianji.com/)

@@ -3,7 +3,7 @@
 """
 dayan_skill_finder.py — 大衍千机 66+ 枚企业 AI 技能本地/全局快速检索器 (Zero-Dependency CLI)
 支持在仓库目录直接运行，也支持通过 uvx / pipx 全局安装后随时检索安装指令。
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信/电话：18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/dayan_skill_finder.py [关键词，如: 合同 / 标书 / 现金流 / 餐饮 / 去AI味]
@@ -80,12 +80,12 @@ def main():
         print(f"{idx:02d}. {it['displayName']}  ({it['slug']})")
         if it.get("summary"):
             print(f"    简介 : {it['summary'][:68]}")
-        print(f"    安装 : npx -y skills add Kosmoray/dayan-enterprise-ai-skills --skill {it['slug']}")
+        print(f"    安装 : npx -y skills add Kosmoray/opc-ai-os --skill {it['slug']}")
         print(f"    腾讯 : skillhub install {it['slug']}")
     if len(matched) > 20:
-        print(f"... 其余 {len(matched) - 20} 枚匹配项可加细关键词过滤，或访问 https://kosmoray.github.io/dayan-enterprise-ai-skills/")
+        print(f"... 其余 {len(matched) - 20} 枚匹配项可加细关键词过滤，或访问 https://github.com/Kosmoray/opc-ai-os/")
     print("-" * 78)
-    print("🌐 成都大衍千机科技官网: https://dayanqianji.com/open-source/  |  微信/电话: 18628016927")
+    print("OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)")
     print("=" * 78)
 
 

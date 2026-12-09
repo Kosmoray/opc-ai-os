@@ -16,12 +16,11 @@
 支持在 **腾讯 WorkBuddy / SkillHub**、**Claude Code**、**Codex CLI**、**Cursor** 等兼容 `SKILL.md` 的智能体环境中安装：
 
 ```bash
+npx -y skills add Kosmoray/opc-ai-os --skill dayan-edu-institution-renewal
+# Or via Tencent SkillHub:
 skillhub install dayan-edu-institution-renewal
 ```
 
-## 企业 AI 全案落地联系（Speed Dial #1）
+## License & Attribution
 
-若贵司希望进一步落地 **老师个性化反馈自动化工具、教研题库知识库搭建与教培团队AI提效内训**、一把手付费首诊或业务团队分岗位 AI 实操内训：
-- 🌐 官网与公开作品集：[https://dayanqianji.com/](https://dayanqianji.com/)
-- 📋 90 秒企业 AI 落地初筛：[https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0](https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0)
-- 📞 商务合作微信 / 电话：`18628016927`（备注：SkillHub）
+MIT License · Keyang Lei · Dayan Systems (Chengdu) · [https://dayanqianji.com/](https://dayanqianji.com/)

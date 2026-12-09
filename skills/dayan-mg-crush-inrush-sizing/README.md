@@ -4,5 +4,5 @@
 
 - **开源出品**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻一人公司 OPC · 创始人雷可扬）
 - **对标基准**：IEEE 1547.4 孤岛微电网设计导则、构网型（Grid-Forming VSG）储能变流器过载规范及重型异步电机启动瞬态校核
-- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`skillhub install dayan-mg-crush-inrush-sizing --namespace dayanqianji`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
-- **企业全案落地与定制联系**：https://dayanqianji.com/ ｜ 电话/微信：`18628016927`
+- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`npx -y skills add Kosmoray/opc-ai-os --skill dayan-mg-crush-inrush-sizing` / `skillhub install dayan-mg-crush-inrush-sizing`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

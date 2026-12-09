@@ -4,5 +4,5 @@
 
 - **开源出品**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻一人公司 OPC · 创始人雷可扬）
 - **对标基准**：废旧锂离子电池再生黑粉（Black Mass）国家标准质量分级及 SMM（上海有色网）电池级碳酸锂/硫酸镍/硫酸钴联动计价惯例
-- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`skillhub install dayan-pmr-blackmass-nicoli-coef --namespace dayanqianji`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
-- **企业全案落地与定制联系**：https://dayanqianji.com/ ｜ 电话/微信：`18628016927`
+- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`npx -y skills add Kosmoray/opc-ai-os --skill dayan-pmr-blackmass-nicoli-coef` / `skillhub install dayan-pmr-blackmass-nicoli-coef`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

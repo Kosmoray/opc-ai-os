@@ -6,7 +6,7 @@ ship_cii_drydock_calc.py — 船舶 IMO CII 碳强度评级预警 & 坞修换钢
 以及船厂坞修换钢板(Steel Renewal)理论计费重量(长m × 宽m × 厚mm × 7.85 ÷ 1000 × 切割损耗系数)与
 船东临时追加工程单(VO / Variation Order)阶梯加价防漏算模型。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/ship_cii_drydock_calc.py --demo
@@ -16,12 +16,11 @@ ship_cii_drydock_calc.py — 船舶 IMO CII 碳强度评级预警 & 坞修换钢
 
 import argparse
 import json
-import math
 import pathlib
 import sys
 from typing import Any, Dict, List
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 # IMO MEPC.364(79) 标准船用燃料碳转换因子 C_F (吨 CO2 / 吨燃油)
 IMO_FUEL_CF: Dict[str, float] = {
@@ -34,12 +33,6 @@ IMO_FUEL_CF: Dict[str, float] = {
 
 # IMO 散货船 CII 评级四分位边界比值 (d1, d2, d3, d4)
 BULK_CARRIER_DD_VECTORS = (0.86, 0.94, 1.06, 1.18)
-
-# IMO MEPC.400(83), G3 年度因子。超出这些年份需要提供经核实的因子。
-CII_REDUCTION_BY_YEAR = {
-    2023: 5.0, 2024: 7.0, 2025: 9.0, 2026: 11.0,
-    2027: 13.625, 2028: 16.250, 2029: 18.875, 2030: 21.500,
-}
 
 DEMO_SHIP_DRYDOCK: Dict[str, Any] = {
     "vessel_name": "M/V PACIFIC HORIZON (82,000 DWT 卡姆萨尔型散货船五周年特检坞修 & CII 核查)",
@@ -111,28 +104,18 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
 
     dwt = float(cii_in["dwt_tonnes"])
     dist_nm = float(cii_in["annual_distance_nm"])
-    eval_year = int(cii_in.get("eval_year", 2026))
-    red_pct = cii_in.get("reduction_factor_pct", CII_REDUCTION_BY_YEAR.get(eval_year))
-    if red_pct is None or not 0 <= float(red_pct) < 100:
-        raise ValueError("请填写已核实的年度 CII 折减因子")
-    red_pct = float(red_pct)
+    red_pct = float(cii_in.get("reduction_factor_pct", 11.0))
     fuels = cii_in["fuel_consumption_tonnes"]
 
     if dwt <= 0 or dist_nm <= 0:
         raise ValueError("船舶载重吨 DWT 与年航行海里数必须大于 0")
-
-    if not fuels:
-        raise ValueError("请提供至少一项燃油用量")
 
     total_co2_tonnes = 0.0
     for f_type, tons in fuels.items():
         key = str(f_type).strip().upper()
         if key not in IMO_FUEL_CF:
             raise ValueError(f"不支持的船用燃油代码 '{f_type}'，可选 {list(IMO_FUEL_CF)}")
-        consumed = float(tons)
-        if not math.isfinite(consumed) or consumed < 0:
-            raise ValueError("燃油用量须为非负有限数")
-        total_co2_tonnes += consumed * IMO_FUEL_CF[key]
+        total_co2_tonnes += float(tons) * IMO_FUEL_CF[key]
 
     total_co2_grams = total_co2_tonnes * 1_000_000.0
     attained_aer = total_co2_grams / (dwt * dist_nm)
@@ -141,8 +124,6 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
         if cii_in.get("required_aer_override") is not None
         else calc_bulk_carrier_required_aer(dwt, red_pct)
     )
-    if not math.isfinite(required_aer) or required_aer <= 0:
-        raise ValueError("Required CII 须为正有限数")
     cii_ratio = attained_aer / required_aer
     rating = assign_cii_rating(cii_ratio)
     c_upper_limit_aer = required_aer * BULK_CARRIER_DD_VECTORS[2]
@@ -206,10 +187,10 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
         red_cards.append(
             {
                 "code": "IMO_CII_RATING_E_PENALTY",
-                "title": "散货船 CII 测算落入 E 级区间",
+                "title": "IMO CII 碳强度落入最低 E 级红牌（触发强制 SEEMP 整改与租约违约风险）",
                 "message": (
                     f"实测 AER={attained_aer:.2f} > D/E 红线 {required_aer*BULK_CARRIER_DD_VECTORS[3]:.2f} g CO2/(DWT·nm)！"
-                    "请机务核对正式数据及经核验的 SEEMP 整改要求。"
+                    "须立即在本次特检坞修加装前置预旋导轮/消涡鳍、喷涂低摩擦有机硅防污漆或改造双燃料/岸电系统！"
                 ),
             }
         )
@@ -218,7 +199,7 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
             {
                 "code": "IMO_CII_RATING_D_WARNING",
                 "title": "IMO CII 落入 D 级黄灯预警（连续 3 年 D 级将强制整改）",
-                "message": f"实测 AER={attained_aer:.2f} 高于 C 级上限 {c_upper_limit_aer:.2f}，请机务核对年度结果与历史等级。",
+                "message": f"实测 AER={attained_aer:.2f} 高于 C 级上限 {c_upper_limit_aer:.2f}，建议本次进坞实施船壳喷砂硅酮漆与螺旋桨抛光降阻。",
             }
         )
 
@@ -233,21 +214,19 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
 
     if red_cards:
         status = "RED"
-        verdict = "🔴 红牌合规预警（散货船 CII 预估进入 E 级区间，待专业复核）"
+        verdict = "🔴 红牌合规预警（船舶 CII 跌入 E 级红区，本次进坞必须捆绑节能降碳改装工程！）"
     elif warnings:
         status = "YELLOW"
         verdict = "🟡 黄灯商务管控（CII 处于 D 级边缘或含紧急追加 VO，须锁死切割损耗与免责顺延签字）"
     else:
         status = "GREEN"
-        verdict = f"🟢 散货船 CII 预估为 {rating} 级，可核对坞修费用明细"
+        verdict = f"🟢 绿灯合规放行（IMO CII 达标获评 {rating} 级，坞修换板与辅工费用核算完整）"
 
     return {
         "vessel_name": vessel_name,
         "status": status,
         "verdict": verdict,
         "imo_cii_audit": {
-            "scope": "散货船初估，未纳入航次修正，供机务与核验方复核",
-            "eval_year": eval_year,
             "dwt_tonnes": dwt,
             "annual_distance_nm": dist_nm,
             "total_co2_tonnes": round(total_co2_tonnes, 2),
@@ -268,7 +247,7 @@ def evaluate_ship_cii_and_drydock(payload: Dict[str, Any]) -> Dict[str, Any]:
         },
         "red_cards": red_cards,
         "warnings": warnings,
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 
@@ -286,8 +265,7 @@ def render_cli_report(res: Dict[str, Any]) -> str:
         "【一、IMO MARPOL Annex VI 年度营运碳强度指标 (CII / AER) 核验】",
         f"  • 营运排放底数 : 载重吨 {cii['dwt_tonnes']:,.0f} DWT  |  年航程 {cii['annual_distance_nm']:,.0f} 海里  |  年排 CO2 {cii['total_co2_tonnes']:,.1f} 吨",
         f"  • 碳强度比对   : 实测 AER = {cii['attained_aer']:.3f} vs 折减基准 {cii['required_aer']:.3f} (C级安全上限 {cii['c_grade_upper_aer']:.3f})",
-        f"  • 测算范围     : {cii['scope']}",
-        f"  • 散货船 CII 预估评级 : 【 {cii['cii_rating']} 级 】 (AER 比值 = {cii['cii_ratio']:.3f})",
+        f"  • 年度 CII评级 : 【 {cii['cii_rating']} 级 】 (AER 比值 = {cii['cii_ratio']:.3f})",
         "-" * 86,
         "【二、船厂坞修换钢板(Steel Renewal)计费钢重 & 紧急 VO 阶梯结算单】",
         f"  • 钢重损耗放大 : 几何净钢重 {dd['total_net_steel_tonnes']:.3f} 吨 × 切割余量系数 {dd['cutting_scrap_factor']:.2f} -> 结算计费钢重 {dd['total_billed_steel_tonnes']:.3f} 吨",

@@ -1,0 +1,142 @@
+{
+  "name": "dayan-peptide-cdmo-team",
+  "version": "1.3.0",
+  "description": "Peptide & specialty API CDMO SPPS multi-step yield pricing, FDA/EDQM CMC DMF cross-check, ALCOA+ GMP audit defense, and milestone IP protection team.",
+  "author": {
+    "name": "成都大衍千机科技有限公司（雷可扬）",
+    "email": "dayanqianji@163.com"
+  },
+  "homepage": "https://dayanqianji.com/",
+  "license": "MIT",
+  "keywords": [
+    "dayanqianji",
+    "enterprise-ai",
+    "expert-team",
+    "12-industryadvisor"
+  ],
+  "agents": [
+    "./agents/peptide-cdmo-lead.md",
+    "./agents/spps-process-cost-chief.md",
+    "./agents/cmc-alcoa-qa-director.md",
+    "./agents/biotech-bd-ip-counsel.md"
+  ],
+  "skills": [
+    "./skills/dayan-cdmo-spps-yield-quoter",
+    "./skills/dayan-cdmo-cmc-dmf-crosscheck",
+    "./skills/dayan-cdmo-alcoa-audit-guard",
+    "./skills/dayan-cdmo-cda-fto-milestone",
+    "./skills/dayan-cdmo-impurity-ichq3-spec",
+    "./skills/dayan-cdmo-overseas-biotech-bd"
+  ],
+  "expertType": "team",
+  "agentName": "peptide-cdmo-lead",
+  "teamInfo": {
+    "leadAgent": "peptide-cdmo-lead",
+    "memberAgents": [
+      "spps-process-cost-chief",
+      "cmc-alcoa-qa-director",
+      "biotech-bd-ip-counsel"
+    ]
+  },
+  "displayName": {
+    "en": "Dayan Peptide & API CDMO Team",
+    "zh": "大衍多肽CDMO定制出海团"
+  },
+  "profession": {
+    "en": "Dayan Peptide & API CDMO Team",
+    "zh": "大衍多肽CDMO定制出海团"
+  },
+  "displayDescription": {
+    "en": "Calculate multi-step SPPS peptide yield & kg-scale pricing, cross-check FDA DMF CMC data, and guard GMP ALCOA+ compliance.",
+    "zh": "精算多肽固相合成步收率与公斤级投料保本价，穿透FDA注册CMC校对与数据完整性审计风险。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "12-IndustryAdvisor",
+  "defaultInitPrompt": {
+    "en": "Calculate 32-mer GLP-1 peptide SPPS cumulative yield, 3.0 eq Fmoc amino acid kg-scale resin input, and tiered quote floor",
+    "zh": "帮我精算32肽固相合成SPPS逐偶联步收率衰减后的总回收率、公斤级Fmoc保护氨基酸投料成本与三档保本报价"
+  },
+  "plugin": "dayan-peptide-cdmo-team",
+  "tags": [
+    {
+      "en": "Peptide & API CDMO",
+      "zh": "多肽与原料药CDMO"
+    },
+    {
+      "en": "FDA DMF & CMC",
+      "zh": "DMF注册与CMC"
+    },
+    {
+      "en": "SPPS Yield Pricing",
+      "zh": "多步合成收率核价"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Calculate 32-mer GLP-1 peptide SPPS cumulative yield, 3.0 eq Fmoc amino acid kg-scale resin input, and tiered quote floor",
+      "zh": "帮我精算32肽固相合成SPPS逐偶联步收率衰减后的总回收率、公斤级Fmoc保护氨基酸投料成本与三档保本报价"
+    },
+    {
+      "en": "Cross-check our FDA Type II DMF Module 3 CMC batch analysis tables, ICH Q3A/Q3D impurity limits, and ALCOA+ audit readiness",
+      "zh": "交叉核对我们递交FDA的原料药DMF第3模块CMC三批数据一致性、ICH基因毒性杂质限度与GMP数据完整性迎审漏洞"
+    },
+    {
+      "en": "Audit an overseas Biotech custom synthesis CDA and milestone contract to protect background process IP and secure stage payments",
+      "zh": "审查海外Biotech发来的定制合成CDA与主服务协议MSA，守住我方底层纯化工艺知识产权与分阶段里程碑不可退首付款"
+    }
+  ],
+  "members": [
+    {
+      "id": "peptide-cdmo-lead",
+      "displayName": {
+        "en": "Peptide CDMO Practice Lead",
+        "zh": "多肽与CDMO出海主理人"
+      },
+      "profession": {
+        "en": "CDMO Pricing & CMC Lead",
+        "zh": "多步合成核价与国际注册统筹"
+      },
+      "avatar": "avatars/peptide-cdmo-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "spps-process-cost-chief",
+      "displayName": {
+        "en": "SPPS Process & Yield Specialist",
+        "zh": "工艺合成与收率精算师"
+      },
+      "profession": {
+        "en": "Peptide Synthesis Cost Engineer",
+        "zh": "偶联步收率与制备HPLC成本"
+      },
+      "avatar": "avatars/spps-process-cost-chief.png",
+      "role": "member"
+    },
+    {
+      "id": "cmc-alcoa-qa-director",
+      "displayName": {
+        "en": "CMC Regulatory & GMP QA Director",
+        "zh": "国际CMC注册与QA总监"
+      },
+      "profession": {
+        "en": "FDA DMF & Data Integrity Auditor",
+        "zh": "DMF跨卷校对与ALCOA+防483"
+      },
+      "avatar": "avatars/cmc-alcoa-qa-director.png",
+      "role": "member"
+    },
+    {
+      "id": "biotech-bd-ip-counsel",
+      "displayName": {
+        "en": "Biotech BD & Process IP Counsel",
+        "zh": "海外Biotech拓展与IP顾问"
+      },
+      "profession": {
+        "en": "CDMO Commercial & IP Specialist",
+        "zh": "管线信号破冰与工艺权属锁定"
+      },
+      "avatar": "avatars/biotech-bd-ip-counsel.png",
+      "role": "member"
+    }
+  ]
+}

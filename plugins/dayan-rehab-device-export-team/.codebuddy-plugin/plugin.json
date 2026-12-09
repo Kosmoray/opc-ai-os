@@ -1,0 +1,142 @@
+{
+  "name": "dayan-rehab-device-export-team",
+  "version": "1.3.0",
+  "description": "Home respiratory, OTC hearing aid & rehab device FDA 510(k) substantial equivalence, GS1 UDI label check, US Medicare HCPCS DME margin pitch, and MDR PMS team.",
+  "author": {
+    "name": "成都大衍千机科技有限公司（雷可扬）",
+    "email": "dayanqianji@163.com"
+  },
+  "homepage": "https://dayanqianji.com/",
+  "license": "MIT",
+  "keywords": [
+    "dayanqianji",
+    "enterprise-ai",
+    "expert-team",
+    "07-salescommerce"
+  ],
+  "agents": [
+    "./agents/rehab-export-lead.md",
+    "./agents/fda-mdr-udi-specialist.md",
+    "./agents/dme-hcpcs-channel-director.md",
+    "./agents/medtech-mah-rma-counsel.md"
+  ],
+  "skills": [
+    "./skills/dayan-rehab-fda510k-se-matrix",
+    "./skills/dayan-rehab-udi-gs1-label-guard",
+    "./skills/dayan-rehab-hcpcs-dme-pitch",
+    "./skills/dayan-rehab-otc-hearing-fcc-audit",
+    "./skills/dayan-rehab-mdr-pms-vigilance",
+    "./skills/dayan-rehab-dist-warranty-rma"
+  ],
+  "expertType": "team",
+  "agentName": "rehab-export-lead",
+  "teamInfo": {
+    "leadAgent": "rehab-export-lead",
+    "memberAgents": [
+      "fda-mdr-udi-specialist",
+      "dme-hcpcs-channel-director",
+      "medtech-mah-rma-counsel"
+    ]
+  },
+  "displayName": {
+    "en": "Dayan Home MedTech Export Team",
+    "zh": "大衍家用医疗与康复出海团"
+  },
+  "profession": {
+    "en": "Dayan Home MedTech Export Team",
+    "zh": "大衍家用医疗与康复出海团"
+  },
+  "displayDescription": {
+    "en": "Build FDA 510(k) SE matrices, verify GS1 UDI labels, model US Medicare HCPCS DME dealer margins, and guard OTC/MDR compliance.",
+    "zh": "校对家用呼吸机助听器FDA510k实质等同与UDI标签合规，倒推北美DME医保渠道毛利。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "07-SalesCommerce",
+  "defaultInitPrompt": {
+    "en": "Verify our medical device GS1 GTIN-14 UDI check digit, MDR label symbols, and reverse-calculate US DME dealer margins from Medicare HCPCS rates",
+    "zh": "帮我核验出口医疗器械外箱GS1-14位UDI校验位与欧盟MDR符号合规，并按美国Medicare-HCPCS报销价倒推DME经销商利润空间"
+  },
+  "plugin": "dayan-rehab-device-export-team",
+  "tags": [
+    {
+      "en": "FDA 510(k) & UDI",
+      "zh": "FDA510k与UDI"
+    },
+    {
+      "en": "US DME & HCPCS",
+      "zh": "北美DME医保渠道"
+    },
+    {
+      "en": "OTC Hearing & Rehab",
+      "zh": "助听呼吸与康复出海"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Verify our medical device GS1 GTIN-14 UDI check digit, MDR label symbols, and reverse-calculate US DME dealer margins from Medicare HCPCS rates",
+      "zh": "帮我核验出口医疗器械外箱GS1-14位UDI校验位与欧盟MDR符号合规，并按美国Medicare-HCPCS报销价倒推DME经销商利润空间"
+    },
+    {
+      "en": "Build an FDA 510(k) Substantial Equivalence comparison matrix for a home CPAP/oxygen concentrator and audit OTC hearing aid 800.30 claims",
+      "zh": "构建家用呼吸制氧设备闯关FDA-510(k)的实质等同对比表，或核查美国OTC助听器111dB声学限值与亚马逊外盒禁用词"
+    },
+    {
+      "en": "Review an overseas exclusive distributor contract to keep local MoH registration ownership independent and cap RMA warranty spares at 2%",
+      "zh": "审查海外医疗器械独家总代协议，确保目的国注册证持有人不被代理商绑架，并用2%随柜备机池买断海外高昂售后工时"
+    }
+  ],
+  "members": [
+    {
+      "id": "rehab-export-lead",
+      "displayName": {
+        "en": "Home MedTech Global Practice Lead",
+        "zh": "家用医疗出海主理人"
+      },
+      "profession": {
+        "en": "MedTech RA & Channel Strategy Lead",
+        "zh": "欧美注册合规与DME渠道统筹"
+      },
+      "avatar": "avatars/rehab-export-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "fda-mdr-udi-specialist",
+      "displayName": {
+        "en": "FDA 510(k) & MDR Labeling Officer",
+        "zh": "欧美注册与UDI防召回官"
+      },
+      "profession": {
+        "en": "510(k) eSTAR & GS1 UDI Auditor",
+        "zh": "实质等同校对与UDI条码核检"
+      },
+      "avatar": "avatars/fda-mdr-udi-specialist.png",
+      "role": "member"
+    },
+    {
+      "id": "dme-hcpcs-channel-director",
+      "displayName": {
+        "en": "US DME & HCPCS Channel Director",
+        "zh": "北美DME与医保编码总监"
+      },
+      "profession": {
+        "en": "Medicare Fee Schedule & BD Specialist",
+        "zh": "CMS报销价倒推与经销商破冰"
+      },
+      "avatar": "avatars/dme-hcpcs-channel-director.png",
+      "role": "member"
+    },
+    {
+      "id": "medtech-mah-rma-counsel",
+      "displayName": {
+        "en": "MedTech License & RMA Counsel",
+        "zh": "海外持证主权与售后法务官"
+      },
+      "profession": {
+        "en": "Distributor Exclusivity & Warranty Guard",
+        "zh": "注册证防绑架与2%备机池锁死"
+      },
+      "avatar": "avatars/medtech-mah-rma-counsel.png",
+      "role": "member"
+    }
+  ]
+}

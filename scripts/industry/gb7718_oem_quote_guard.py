@@ -6,7 +6,7 @@ gb7718_oem_quote_guard.py — 川调复合调味品与食品 OEM GB 7718-2025 �
 净含量字符高度合规提醒，并根据原料成本、油脂炒制挥发收率（如 82%）、包材与人工算出
 500kg / 2T / 10T 三档保本含税出厂价。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/gb7718_oem_quote_guard.py --demo
@@ -21,7 +21,7 @@ import re
 import sys
 from typing import Any, Dict, List
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 # 1. GB 7718-2025 & 食品安全法/广告法 高频职业打假索赔词库
 PROHIBITED_LABEL_RULES = [
@@ -244,7 +244,7 @@ def evaluate_oem_guard(payload: Dict[str, Any]) -> Dict[str, Any]:
         "verdict": verdict,
         "label_audit": label_report,
         "oem_tier_pricing": quote_report,
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

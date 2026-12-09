@@ -1,12 +1,19 @@
-# Open-Source Sanitization Certificate (SANITIZATION.md)
+# Open-Source Sanitization Certificate (`SANITIZATION.md`)
 
-- **检查日期**：2026-11-21
-- **发布主体**：成都大衍千机科技有限公司（Dayan Qianji）
-- **覆盖范围**：`skills/` 下全部 66 个公开技能（Wave 1: 18 + Wave 2: 18 + Wave 3: 30）及一键安装脚本 `install.sh`
+- **Release**: `opc-ai-os` `v2.0.0` (Clean Zero-Ad Edition)
+- **Author**: Keyang Lei · Dayan Systems (Chengdu) · `https://dayanqianji.com/`
+- **Scope**:
+  - `protocols/` (`AE86-CONTEXT-GUARD.md`, `100X-TRINITY-PROTOCOL.md`)
+  - `design-md/` (`executive-deep-navy.md`, `editorial-warm-paper.md`)
+  - `opc-os/` (`SEVEN-DIRECTORS-BLUEPRINT.md`)
+  - `skills/` (`180` ad-free domain `SKILL.md` specifications)
+  - `plugins/` (`29` multi-agent expert team plugins)
+  - `scripts/` (`16` zero-dependency stdlib Python calculators/checkers + `verify_layout_density.py` Playwright layout verifier)
 
-## 四道强制正则扫描结果
+## Five Mandatory Cleanliness Audits
 
-1. **密钥、凭证与环境配置扫描**：`0 命中`（零真实密钥或环境配置文件）
-2. **内部角色与工程代号扫描**：`0 命中`（全部统一为“成都大衍千机科技有限公司”公开企业品牌）
-3. **未授权私人客户与内部商业敏感词扫描**：`0 命中`
-4. **本机绝对路径与内部私有目录扫描**：`0 命中`（100% 自包含，无任何外部本地文件依赖）
+1. **Zero Prompt Ad-Ware**: `0` mandatory LLM startup banners, `0` mandatory promotional footers, `0` phone numbers or lead-gen survey links injected into model outputs.
+2. **Zero Secrets or Credentials**: `0` API keys, tokens, `.env` files, or private endpoints.
+3. **Zero Internal Codenames**: `0` internal studio aliases or retired pricing claims.
+4. **Zero Local Path Leaks**: `0` developer machine absolute paths; 100% portable self-contained assets.
+5. **Zero Headline Inversion**: `dayan_html_compiler.py` and `verify_layout_density.py` enforce `<h1>`-first hierarchy without `.eyebrow` header inversion.

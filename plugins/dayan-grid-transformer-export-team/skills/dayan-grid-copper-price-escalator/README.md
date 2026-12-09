@@ -4,5 +4,5 @@
 
 - **开源出品**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻一人公司 OPC · 创始人雷可扬）
 - **对标基准**：FIDIC 机电设备合同条件价格调值公式与大宗有色金属 LME / SHFE 点价套保实务
-- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`skillhub install dayan-grid-copper-price-escalator --namespace dayanqianji`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
-- **企业全案落地与定制联系**：https://dayanqianji.com/ ｜ 电话/微信：`18628016927`
+- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`npx -y skills add Kosmoray/opc-ai-os --skill dayan-grid-copper-price-escalator` / `skillhub install dayan-grid-copper-price-escalator`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

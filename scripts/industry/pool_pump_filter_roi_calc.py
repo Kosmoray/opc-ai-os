@@ -5,7 +5,7 @@ pool_pump_filter_roi_calc.py — 欧美变频泳池泵节能回本与 SPA 替换
 输入泳池容积(加仑/m³)、日循环周转次数、传统单速泵功率 vs 智能变频泵高/低速排班功率、欧美当地电价($/kWh)，
 精确算出年省电量、投资回收月数、渠道商安装毛利留存，并内置滤芯外径/长度/上下开口与过滤面积(sq.ft)误差校验！
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/pool_pump_filter_roi_calc.py --demo
@@ -20,7 +20,7 @@ import pathlib
 import sys
 from typing import Any, Dict
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 GALLONS_PER_M3 = 264.172052
 
 DEMO_POOL_PAYLOAD: Dict[str, Any] = {
@@ -200,7 +200,7 @@ def evaluate_pool_and_spa(payload: Dict[str, Any]) -> Dict[str, Any]:
             "channel_gross_margin_pct": round(flt_gross_margin_pct, 2),
             "red_cards": red_cards,
         },
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

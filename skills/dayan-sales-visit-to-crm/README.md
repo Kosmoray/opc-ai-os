@@ -6,5 +6,4 @@
 - **所属系列**：02 · FDE共创、知识库与ERP/CRM衔接组
 - **适用环境**：腾讯 WorkBuddy / SkillHub (`skillhub.cn`) / Claude Code / Cursor
 - **官方网站与实证案例**：https://dayanqianji.com/insights/agent-crm-integration/
-- **90 秒企业 AI 落地条件在线初筛**：https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0
-- **业务咨询（电话 / 微信）**：18628016927
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

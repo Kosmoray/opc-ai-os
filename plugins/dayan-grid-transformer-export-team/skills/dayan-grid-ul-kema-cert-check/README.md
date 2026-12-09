@@ -4,5 +4,5 @@
 
 - **开源出品**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻一人公司 OPC · 创始人雷可扬）
 - **对标基准**：北美 UL 1561 / UL 1562 / IEEE C37、荷兰 KEMA / CESI 独立实验室短路承受能力证书及中东国家电网 Vendor Prequalification 规程
-- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`skillhub install dayan-grid-ul-kema-cert-check --namespace dayanqianji`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
-- **企业全案落地与定制联系**：https://dayanqianji.com/ ｜ 电话/微信：`18628016927`
+- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`npx -y skills add Kosmoray/opc-ai-os --skill dayan-grid-ul-kema-cert-check` / `skillhub install dayan-grid-ul-kema-cert-check`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

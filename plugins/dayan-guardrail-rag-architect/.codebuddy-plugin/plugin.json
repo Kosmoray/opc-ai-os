@@ -1,6 +1,6 @@
 {
   "name": "dayan-guardrail-rag-architect",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Enterprise RAG, Dify/Coze workflow, and ERP integration architect preventing hallucinated quotes, ACL leaks, and stale policy answers.",
   "author": {
     "name": "成都大衍千机科技有限公司（雷可扬）",

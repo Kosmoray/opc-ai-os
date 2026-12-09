@@ -5,7 +5,7 @@ cis_export_doc_checker.py — 二手车与工程机械中亚/俄语出口单证�
 内置标准 17 位 VIN 车架号第 9 位模 11 校验位算法核验真伪，并交叉比对商业发票、装箱单、
 出口许可证与 SMGS 国际铁路联运单证中的 VIN、件数、毛重(kg)、币种金额一致性。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/cis_export_doc_checker.py --demo
@@ -20,7 +20,7 @@ import pathlib
 import sys
 from typing import Any, Dict, List
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 VIN_TRANSLITERATION: Dict[str, int] = {
     "0": 0, "1": 1, "2": 2, "3": 3, "4": 4,
@@ -262,7 +262,7 @@ def cross_check_cis_documents(bundle: Dict[str, Any]) -> Dict[str, Any]:
         "vin_mod11_audits": vin_audits,
         "red_discrepancies": red_discrepancies,
         "warnings": warnings,
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 
@@ -317,7 +317,7 @@ def main() -> None:
 
     if args.vin:
         v_res = verify_vin_mod11(args.vin)
-        v_res["powered_by"] = "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)"
+        v_res["powered_by"] = "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)"
         if args.json:
             print(json.dumps(v_res, ensure_ascii=False, indent=2))
         else:

@@ -4,5 +4,5 @@
 
 - **开源出品**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻一人公司 OPC · 创始人雷可扬）
 - **对标基准**：IEC 60721 极端气候环境分级、ISO 12944 C4/C5重防腐涂装标准及电化学储能电芯工作温窗（最佳15–35℃，电芯温差≤3℃）
-- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`skillhub install dayan-mg-harsh-heat-derating --namespace dayanqianji`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
-- **企业全案落地与定制联系**：https://dayanqianji.com/ ｜ 电话/微信：`18628016927`
+- **兼容客户端**：腾讯 WorkBuddy / SkillHub（`npx -y skills add Kosmoray/opc-ai-os --skill dayan-mg-harsh-heat-derating` / `skillhub install dayan-mg-harsh-heat-derating`）、字节跳动豆包工作（`doubao.com/chat/skills`）、Claude Code、Cursor、Codex CLI
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

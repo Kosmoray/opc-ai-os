@@ -3,7 +3,7 @@
 """
 dayan_contract_quickscan.py — 大衍千机 · B2B 商业合同与外包协议致命红线秒扫器 (Zero-Dependency CLI)
 专抓「背靠背付款、无限连带责任、底层代码版权被掏空、单方无限改稿、默认不验收」等 10 类乙方破产条款。
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信/电话：18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/dayan_contract_quickscan.py <contract.txt|contract.md> [--json]
@@ -140,7 +140,7 @@ def main():
                         {"level": lv, "dimension": dim, "issue": iss, "advice": adv}
                         for lv, dim, iss, adv in missing
                     ],
-                    "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+                    "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -165,8 +165,8 @@ def main():
         print(f"         └─ 补丁建议 : {adv}")
 
     print("-" * 78)
-    print("💡 四视角深度逐条改稿技能: npx -y skills add Kosmoray/dayan-enterprise-ai-skills --skill dayan-contract-4way-audit")
-    print("🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927")
+    print("💡 四视角深度逐条改稿技能: npx -y skills add Kosmoray/opc-ai-os --skill dayan-contract-4way-audit")
+    print("OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)")
     print("   （注：本工具为企业商务风控初筛辅助，重大涉诉标的请结合执业律师终审意见）")
     print("=" * 78)
 

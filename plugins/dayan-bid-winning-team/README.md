@@ -4,4 +4,4 @@
 
 - **出品机构**：成都大衍千机科技有限公司（成都高新区天府长岛首家入驻 OPC · 创始人雷可扬）
 - **官方网站**：https://dayanqianji.com/
-- **企业AI首诊 / 内训 / 知识库与系统定制**：18628016927（微信同号）
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems)

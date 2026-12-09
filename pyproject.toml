@@ -3,29 +3,31 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dayan-enterprise-ai-skills"
-version = "1.6.0"
-description = "168 Enterprise AI Agent Skills, 27 WorkBuddy Experts and Teams & 14 Zero-Dependency Executive CLI Tools by Chengdu Dayan Qianji Technology Co., Ltd. (雷可扬)"
+name = "opc-ai-os"
+version = "2.0.0"
+description = "OPC-AI-OS: Battle-tested protocols, Playwright zero-slop HTML layout verifier, print-grade DESIGN.md systems, 16 zero-dep Python calculators, and 180 ad-free domain skills from a 1-Founder + 7-AI-Directors studio."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-  {name = "Keyang Lei (雷可扬) · 成都大衍千机科技有限公司", email = "contact@dayanqianji.com"}
+  {name = "Keyang Lei · Dayan Systems (Chengdu)", email = "contact@dayanqianji.com"}
 ]
 keywords = [
   "ai-agents",
   "claude-code",
+  "gemini",
+  "codex",
   "agent-skills",
-  "workbuddy",
-  "skillhub",
-  "enterprise-ai",
-  "b2b",
-  "rag",
-  "humanize",
-  "contract-audit",
-  "geo"
+  "design-md",
+  "playwright",
+  "context-engineering",
+  "one-person-company",
+  "opc-ai-os"
 ]
-urls = {Homepage = "https://dayanqianji.com/open-source/", Repository = "https://github.com/Kosmoray/dayan-enterprise-ai-skills", Documentation = "https://kosmoray.github.io/dayan-enterprise-ai-skills/"}
+urls = {Homepage = "https://dayanqianji.com/", Repository = "https://github.com/Kosmoray/opc-ai-os", Documentation = "https://github.com/Kosmoray/opc-ai-os#readme"}
+
+[project.optional-dependencies]
+layout = ["playwright>=1.40.0", "Pillow>=10.0.0"]
 
 [tool.setuptools]
 package-dir = {"" = "scripts"}
@@ -35,10 +37,16 @@ py-modules = [
   "dayan_html_compiler",
   "dayan_skill_finder",
   "dayan_contract_quickscan",
-  "dayan_catalog_data"
+  "dayan_catalog_data",
+  "verify_layout_density"
 ]
 
 [project.scripts]
+opc-lint = "dayan_humanize_lint:main"
+opc-html = "dayan_html_compiler:main"
+opc-find = "dayan_skill_finder:main"
+opc-contract = "dayan_contract_quickscan:main"
+opc-verify-layout = "verify_layout_density:main"
 dayan-lint = "dayan_humanize_lint:main"
 dayan-html = "dayan_html_compiler:main"
 dayan-find = "dayan_skill_finder:main"
@@ -51,5 +59,7 @@ dayan-cis-doc = "industry.cis_export_doc_checker:main"
 dayan-lc-calc = "industry.liquid_cooling_uqd_calc:main"
 dayan-pool-roi = "industry.pool_pump_filter_roi_calc:main"
 dayan-xfmr-toc = "industry.transformer_bom_quote_guard:main"
-dayan-semi-coa = "industry.semi_fab_coa_yield_calc:main"
+dayan-peptide-spps = "industry.peptide_spps_yield_calc:main"
 dayan-ship-cii = "industry.ship_cii_drydock_calc:main"
+dayan-semi-coa = "industry.semi_fab_coa_yield_calc:main"
+dayan-med-udi = "industry.med_udi_fda510k_check:main"

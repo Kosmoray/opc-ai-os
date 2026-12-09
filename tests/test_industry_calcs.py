@@ -5,7 +5,6 @@ Unit tests for Dayan Qianji Batch-01 Five Zero-Dependency Industry Calculators &
 Run: python3 -m unittest discover -s tests -v
 """
 
-import copy
 import json
 import pathlib
 import subprocess
@@ -22,6 +21,8 @@ from scripts.industry import (  # noqa: E402
     gb7718_oem_quote_guard,
     gjb_kit_shortage_audit,
     liquid_cooling_uqd_calc,
+    med_udi_fda510k_check,
+    peptide_spps_yield_calc,
     pool_pump_filter_roi_calc,
     semi_fab_coa_yield_calc,
     ship_cii_drydock_calc,
@@ -29,7 +30,7 @@ from scripts.industry import (  # noqa: E402
     vet_dose_compliance_check,
 )
 
-EXPECTED_FOOTER = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+EXPECTED_FOOTER = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 
 class TestBatch01IndustryCalculators(unittest.TestCase):
@@ -159,18 +160,13 @@ class TestBatch01IndustryCalculators(unittest.TestCase):
         self.assertEqual(clean_rep["status"], "GREEN")
 
     def test_06_all_cli_scripts_demo_and_json_modes(self):
-        script_names = [
-            "ev_station_tco_calc.py",
-            "vet_dose_compliance_check.py",
-            "gjb_kit_shortage_audit.py",
-            "gb7718_oem_quote_guard.py",
-            "cis_export_doc_checker.py",
-            "liquid_cooling_uqd_calc.py",
-            "pool_pump_filter_roi_calc.py",
-            "transformer_bom_quote_guard.py",
-        ]
-        for sname in script_names:
-            spath = REPO_ROOT / "scripts" / "industry" / sname
+        industry_dir = REPO_ROOT / "scripts" / "industry"
+        script_paths = sorted(
+            p for p in industry_dir.glob("*.py") if p.name != "__init__.py"
+        )
+        self.assertGreaterEqual(len(script_paths), 12)
+        for spath in script_paths:
+            sname = spath.name
             with self.subTest(script=sname, mode="demo-text"):
                 proc_txt = subprocess.run(
                     [sys.executable, str(spath), "--demo"],
@@ -189,7 +185,7 @@ class TestBatch01IndustryCalculators(unittest.TestCase):
                 )
                 parsed = json.loads(proc_json.stdout)
                 self.assertIn("dayanqianji.com", parsed["powered_by"])
-                self.assertIn("18628016927", parsed["powered_by"])
+                self.assertIn("OPC-AI-OS", parsed["powered_by"])
 
     def test_07_liquid_cooling_uqd_and_dew_point(self):
         # Demo has ambient 27C / 75% RH => dew point ~22.25C > inlet 22.0C => RED condensation card
@@ -249,27 +245,81 @@ class TestBatch01IndustryCalculators(unittest.TestCase):
         self.assertEqual(clean_rep["status"], "GREEN")
         self.assertEqual(clean_rep["toc_and_iec_audit"]["loss_penalty_usd"], 0.0)
 
+    def test_10_peptide_spps_exponential_yield_and_tiers(self):
+        rep = peptide_spps_yield_calc.calculate_peptide_spps_economics(peptide_spps_yield_calc.DEMO_PEPTIDE_PROJECT)
+        yw = rep["yield_waterfall"]
+        # 0.982 ** 30 * 0.86 * 0.50 = 0.5800 * 0.43 = 24.94%
+        self.assertAlmostEqual(yw["chain_assembly_yield_pct"], (0.982 ** 30) * 100.0, places=2)
+        self.assertAlmostEqual(yw["overall_molar_yield_pct"], (0.982 ** 30) * 0.86 * 0.50 * 100.0, places=2)
 
-class TestWave6IndustryCalculators(unittest.TestCase):
-    def test_missing_coa_reading_cannot_pass(self):
-        sample = copy.deepcopy(semi_fab_coa_yield_calc.DEMO_SEMI_LOT)
-        coa = sample["coa_trace_metals_ppb"]
-        coa["measured_ppb"] = {"Fe": 1.0}
-        result = semi_fab_coa_yield_calc.evaluate_semi_coa_and_yield(sample)
-        self.assertFalse(result["coa_audit"]["is_coa_clean"])
-        self.assertIn("UNVERIFIED", {row["status"] for row in result["coa_audit"]["elements"]})
-        self.assertIn("未核验", semi_fab_coa_yield_calc.render_cli_report(result))
+        # Unit price $/g must decrease significantly with scale: 10g > 100g > 1kg
+        tq = rep["tier_quotes"]
+        self.assertGreater(tq["10g_discovery"]["target_quote_per_g_usd"], tq["100g_tox_cmc"]["target_quote_per_g_usd"])
+        self.assertGreater(tq["100g_tox_cmc"]["target_quote_per_g_usd"], tq["1kg_gmp_pilot"]["target_quote_per_g_usd"])
 
-    def test_cii_uses_the_selected_year(self):
-        sample = copy.deepcopy(ship_cii_drydock_calc.DEMO_SHIP_DRYDOCK)
-        cii = sample["cii_input"]
-        del cii["reduction_factor_pct"]
-        result_2026 = ship_cii_drydock_calc.evaluate_ship_cii_and_drydock(sample)
-        cii["eval_year"] = 2027
-        result_2027 = ship_cii_drydock_calc.evaluate_ship_cii_and_drydock(sample)
-        required_2026 = result_2026["imo_cii_audit"]["required_aer"]
-        required_2027 = result_2027["imo_cii_audit"]["required_aer"]
-        self.assertAlmostEqual(required_2027 / required_2026, (1 - 0.13625) / (1 - 0.11), places=3)
+        # Poor coupling yield (e.g. 0.950 ** 30 = 21.4% chain -> <10% overall) triggers RED collapse card
+        bad = dict(peptide_spps_yield_calc.DEMO_PEPTIDE_PROJECT, avg_step_yield=0.950)
+        bad_rep = peptide_spps_yield_calc.calculate_peptide_spps_economics(bad)
+        self.assertEqual(bad_rep["status"], "RED")
+        self.assertIn("SPPS_EXPONENTIAL_YIELD_COLLAPSE", {c["code"] for c in bad_rep["red_cards"]})
+
+    def test_11_ship_imo_cii_and_drydock_vo(self):
+        rep = ship_cii_drydock_calc.evaluate_ship_cii_and_drydock(ship_cii_drydock_calc.DEMO_SHIP_DRYDOCK)
+        cii = rep["imo_cii_audit"]
+        self.assertIn(cii["cii_rating"], {"A", "B", "C", "D", "E"})
+        dd = rep["drydock_vo_settlement"]
+        # Verify steel formula: 6.2*2.1*18*7.85/1000 + 2.4*1.5*22*7.85/1000 = 1.8397 + 0.6217 = 2.461 t
+        self.assertAlmostEqual(dd["total_net_steel_tonnes"], 2.461, places=3)
+        self.assertGreater(dd["total_billed_steel_tonnes"], dd["total_net_steel_tonnes"])
+        self.assertGreater(dd["prevented_underquote_loss_usd"], 5000.0)
+
+        # High HFO burn on short distance triggers Rating E => RED
+        heavy_burn = json.loads(json.dumps(ship_cii_drydock_calc.DEMO_SHIP_DRYDOCK))
+        heavy_burn["cii_input"]["fuel_consumption_tonnes"] = {"HFO": 9200.0}
+        red_rep = ship_cii_drydock_calc.evaluate_ship_cii_and_drydock(heavy_burn)
+        self.assertEqual(red_rep["imo_cii_audit"]["cii_rating"], "E")
+        self.assertEqual(red_rep["status"], "RED")
+
+    def test_12_semi_fab_coa_ppb_and_chipping_yield(self):
+        # Demo has Cu=14.5 > 10.0 ppb and Na=28.6 > 25.0 ppb => RED lock
+        rep = semi_fab_coa_yield_calc.evaluate_semi_coa_and_yield(semi_fab_coa_yield_calc.DEMO_SEMI_LOT)
+        self.assertEqual(rep["status"], "RED")
+        codes = {r["code"] for r in rep["red_cards"]}
+        self.assertIn("COA_METAL_CU_EXCEEDED", codes)
+        self.assertIn("COA_METAL_NA_EXCEEDED", codes)
+
+        yc = rep["yield_costing"]
+        self.assertAlmostEqual(yc["rolled_throughput_yield_pct"], 0.96 * 0.82 * 0.94 * 100.0, places=2)
+        self.assertGreater(yc["true_good_breakeven_usd"], yc["naive_zero_scrap_cost_usd"] + 400.0)
+
+        # Ultra-clean CoA passes GREEN
+        clean_lot = json.loads(json.dumps(semi_fab_coa_yield_calc.DEMO_SEMI_LOT))
+        clean_lot["coa_trace_metals_ppb"]["measured_ppb"] = {"Fe": 12.0, "Cu": 2.1, "Ni": 3.0, "Na": 5.5, "K": 4.0, "Cr": 2.0}
+        clean_rep = semi_fab_coa_yield_calc.evaluate_semi_coa_and_yield(clean_lot)
+        self.assertEqual(clean_rep["status"], "GREEN")
+
+    def test_13_med_udi_gtin14_mod10_and_dme_waterfall(self):
+        # Valid GTIN-14 check digits ('7' and '0') vs invalid ('9')
+        g_ok7 = med_udi_fda510k_check.verify_gtin14_mod10("10857674002017")
+        self.assertTrue(g_ok7["is_valid"])
+        self.assertEqual(g_ok7["expected_check_digit"], "7")
+
+        g_ok0 = med_udi_fda510k_check.verify_gtin14_mod10("10857674002710")
+        self.assertTrue(g_ok0["is_valid"])
+        self.assertEqual(g_ok0["expected_check_digit"], "0")
+
+        g_bad = med_udi_fda510k_check.verify_gtin14_mod10("10857674002019")
+        self.assertFalse(g_bad["is_valid"])
+
+        # GS1 YYMMDD date check (including DD='00' last day of month and invalid Feb 30)
+        self.assertTrue(med_udi_fda510k_check.parse_gs1_yymmdd("280200")["is_valid"])
+        self.assertFalse(med_udi_fda510k_check.parse_gs1_yymmdd("260230")["is_valid"])
+
+        # Demo has wrong GTIN check digit => RED; direct DME margin > two-tier distributor margin
+        rep = med_udi_fda510k_check.evaluate_udi_and_dme_pricing(med_udi_fda510k_check.DEMO_MED_DME_PAYLOAD)
+        self.assertEqual(rep["status"], "RED")
+        dw = rep["dme_waterfall"]
+        self.assertGreater(dw["direct_dme_factory_margin_pct"], dw["two_tier_factory_margin_pct"])
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ ev_station_tco_calc.py — 电动重卡超充/换电站投建与国网两部制�
 尖峰平谷度电价差与度电服务费、总投资额；自动对比「按容量计费 vs 按最大需量计费」每年节省电费临界点，
 输出静态回收月数、盈亏平衡日均度电与红黄绿投决建议。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/ev_station_tco_calc.py --demo
@@ -21,7 +21,7 @@ import pathlib
 import sys
 from typing import Any, Dict
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 DEMO_SCENARIO: Dict[str, Any] = {
     "project_name": "川渝砂石干线 2×1250kVA 电动重卡群充超充站（示范测算）",
@@ -176,7 +176,7 @@ def calculate_ev_station_tco(params: Dict[str, Any]) -> Dict[str, Any]:
             "recommended_action": action,
             "alerts": alerts,
         },
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

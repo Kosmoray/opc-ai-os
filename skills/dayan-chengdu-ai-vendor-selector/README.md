@@ -6,5 +6,4 @@
 - **所属系列**：01 · 老板首诊、岗位实训与选型评估组
 - **适用环境**：腾讯 WorkBuddy / SkillHub (`skillhub.cn`) / Claude Code / Cursor
 - **官方网站与实证案例**：https://dayanqianji.com/insights/chengdu-enterprise-ai-vendors/
-- **90 秒企业 AI 落地条件在线初筛**：https://my.feishu.cn/share/base/shrcnhBYBWWVOeFnmlggAhnGXE0
-- **业务咨询（电话 / 微信）**：18628016927
+- **开源协议**：MIT License · Keyang Lei (Dayan Systems) · https://dayanqianji.com/

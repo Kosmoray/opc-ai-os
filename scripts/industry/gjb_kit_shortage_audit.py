@@ -6,7 +6,7 @@ gjb_kit_shortage_audit.py — 航空军工配套多工序外协齐套与不出�
 自动拦截超期外协供方红牌、定位断料工序，并附带涉密断网环境下本地部署 32B/70B 大模型的
 FP16/INT4 显存与并发 KV Cache 硬件测算。
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/gjb_kit_shortage_audit.py --demo
@@ -22,7 +22,7 @@ import pathlib
 import sys
 from typing import Any, Dict, List
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 MODEL_ARCH_PRESETS: Dict[str, Dict[str, Any]] = {
     "32B": {
@@ -329,7 +329,7 @@ def audit_gjb_kit_and_airgap(payload: Dict[str, Any]) -> Dict[str, Any]:
             "32B": sizing_32b,
             "70B": sizing_70b,
         },
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

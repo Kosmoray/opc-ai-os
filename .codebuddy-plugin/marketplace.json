@@ -1,6 +1,6 @@
 {
   "name": "dayan-enterprise-ai-experts",
-  "description": "成都大衍千机科技有限公司开源企业 AI 技能与 WorkBuddy 专家库，包含 168 个技能和 27 个专家及专家团。",
+  "description": "成都大衍千机科技有限公司开源企业 AI 技能与专家库（OPC-AI-OS v2.0.0），包含 180 个纯净技能和 29 个专家团。",
   "plugins": [
     {
       "name": "dayan-contract-audit-team",
@@ -128,6 +128,11 @@
       "description": "Off-grid mining & industrial diesel-solar-storage microgrid EPC export: crusher inrush PCS sizing, diesel anti-wet-stacking ROI, 50C heat derating, UN3536 DG shipping, and full-pay release team."
     },
     {
+      "name": "dayan-peptide-cdmo-team",
+      "source": "./plugins/dayan-peptide-cdmo-team",
+      "description": "Peptide & specialty API CDMO SPPS multi-step yield pricing, FDA/EDQM CMC DMF cross-check, ALCOA+ GMP audit defense, and milestone IP protection team."
+    },
+    {
       "name": "dayan-ship-drydock-team",
       "source": "./plugins/dayan-ship-drydock-team",
       "description": "Ship repair English drydock specification audit, Variation Order steel renewal pricing, IMO CII/scrubber retrofit ROI, and DNV/ABS/CCS class certificate check team."
@@ -136,6 +141,11 @@
       "name": "dayan-semi-quartz-parts-team",
       "source": "./plugins/dayan-semi-quartz-parts-team",
       "description": "Semiconductor high-purity quartz & SiC parts yield-loss quoting, fab ppb metal impurity CoA traceability, SEMI S2/F47 compliance, and Qual wafer liability cap team."
+    },
+    {
+      "name": "dayan-rehab-device-export-team",
+      "source": "./plugins/dayan-rehab-device-export-team",
+      "description": "Home respiratory, OTC hearing aid & rehab device FDA 510(k) substantial equivalence, GS1 UDI label check, US Medicare HCPCS DME margin pitch, and MDR PMS team."
     }
   ]
 }

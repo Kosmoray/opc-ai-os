@@ -6,7 +6,7 @@ liquid_cooling_uqd_calc.py — AI算力机柜液冷热负荷、冷却液流量�
 串联 UQD 快接头对数与单对 Cv 值，自动算出所需体积流量(LPM)、快接头局部压降(kPa)、
 风冷改液冷 PUE 节电年收益及防凝露露点温度红牌预警！
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/liquid_cooling_uqd_calc.py --demo
@@ -21,7 +21,7 @@ import pathlib
 import sys
 from typing import Any, Dict, Tuple
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 LITERS_PER_US_GALLON = 3.785411784
 KPA_PER_PSI = 6.894757
 
@@ -207,7 +207,7 @@ def calculate_liquid_cooling_uqd(params: Dict[str, Any]) -> Dict[str, Any]:
         },
         "red_cards": red_cards,
         "warnings": warnings,
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

@@ -1,6 +1,6 @@
 {
   "name": "dayan-code-adversary-guard",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Read-only 3-eye adversarial PR & code reviewer catching concurrency bugs, silent data corruption, auth bypasses, and secret leaks before release.",
   "author": {
     "name": "成都大衍千机科技有限公司（雷可扬）",

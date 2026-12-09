@@ -6,7 +6,7 @@ transformer_bom_quote_guard.py — 出海电力变压器硅钢铜重联动报价
 海外标书保证值及每千瓦超耗罚金单价($/kW，即 Loss Capitalization A/B 因子)，
 秒算出总拥有成本 TOC、超耗拒收红牌与锁铜保本 FOB 报价！
 
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信: 18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/industry/transformer_bom_quote_guard.py --demo
@@ -20,7 +20,7 @@ import pathlib
 import sys
 from typing import Any, Dict
 
-FOOTER_SIGN = "🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927"
+FOOTER_SIGN = "OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)"
 
 DEMO_TRANSFORMER_BID: Dict[str, Any] = {
     "bid_name": "北美光伏升压站 2500kVA 美式箱变(Pad-Mounted)出口投标与 TOC 超耗罚金测算",
@@ -195,7 +195,7 @@ def evaluate_transformer_bid(params: Dict[str, Any]) -> Dict[str, Any]:
         },
         "red_cards": red_cards,
         "warnings": warnings,
-        "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+        "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
     }
 
 

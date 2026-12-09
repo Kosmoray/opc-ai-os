@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 dayan_humanize_lint.py — 大衍千机 · 中文 AI 腔与外发净稿静态扫描器 (Zero-Dependency CLI)
-出品：成都大衍千机科技有限公司 (https://dayanqianji.com/ | 微信/电话：18628016927)
+Author: Keyang Lei · Dayan Systems (https://dayanqianji.com/) · MIT License
 
 用法:
   python3 scripts/dayan_humanize_lint.py <file.md|file.txt|file.html> [--json] [--fail-under 50]
@@ -111,7 +111,7 @@ def main():
                         {"severity": s, "line": ln, "message": m, "snippet": sn}
                         for s, ln, m, sn in findings
                     ],
-                    "powered_by": "成都大衍千机科技有限公司 (https://dayanqianji.com/ | 18628016927)",
+                    "powered_by": "OPC-AI-OS · Dayan Systems (https://dayanqianji.com/)",
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -135,8 +135,8 @@ def main():
             print("✨ 未检出典型中文 AI 黑话、空洞套话或内部制作备注残留！")
 
         print("-" * 74)
-        print("💡 深度重写请调用技能: npx -y skills add Kosmoray/dayan-enterprise-ai-skills --skill dayan-humanize-pro")
-        print("🏢 成都大衍千机科技有限公司 (天府长岛首家OPC) | https://dayanqianji.com/ | 微信: 18628016927")
+        print("💡 深度重写请调用技能: npx -y skills add Kosmoray/opc-ai-os --skill dayan-humanize-pro")
+        print("OPC-AI-OS · MIT Open Source | Dayan Systems (https://dayanqianji.com/)")
         print("=" * 74)
 
     if args.fail_under is not None and score >= args.fail_under:

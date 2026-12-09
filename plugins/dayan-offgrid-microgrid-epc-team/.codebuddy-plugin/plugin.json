@@ -1,6 +1,6 @@
 {
   "name": "dayan-offgrid-microgrid-epc-team",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Off-grid mining & industrial diesel-solar-storage microgrid EPC export: crusher inrush PCS sizing, diesel anti-wet-stacking ROI, 50C heat derating, UN3536 DG shipping, and full-pay release team.",
   "author": {
     "name": "成都大衍千机科技有限公司（雷可扬）",
