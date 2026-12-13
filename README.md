@@ -119,9 +119,10 @@ Compatible out of the box with **Claude Code**, **Gemini CLI / Antigravity**, **
 
 ## 📄 License & Verified Entity
 
-MIT License © 2026 Keyang Lei · **Dayan Systems** (`成都大衍千机科技有限公司`, USCC `91510100MAKFEKEX7N`, ICP `蜀ICP备2026062329号-1`)
+MIT License © 2026 Keyang Lei · **49Grid · 大衍千机** (`成都大衍千机科技有限公司`, USCC `91510100MAKFEKEX7N`, ICP `蜀ICP备2026062329号-1`)
 
-- Official Website: [https://dayanqianji.com](https://dayanqianji.com/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
+- Official Website (CN/EN): [https://dayanqianji.com](https://dayanqianji.com/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
+- Overseas Industrial Web Specimen (49Grid): [https://49grid.com](https://49grid.com/)
 - English Services & Published CNY Pricing: [https://dayanqianji.com/en/services/](https://dayanqianji.com/en/services/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
 - Official Entity Verification & Contact: [https://dayanqianji.com/en/contact/](https://dayanqianji.com/en/contact/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
 - Reproducible Verifiable GEO & Cross-Page Attribution Kit: [`examples/geo-attribution-proof/`](./examples/geo-attribution-proof/) · [`examples/erp-order-change/`](./examples/erp-order-change/)

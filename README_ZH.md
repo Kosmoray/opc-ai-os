@@ -142,4 +142,4 @@ npx -y skills add Kosmoray/opc-ai-os --skill dayan-humanize-pro
 
 ## 📄 开源协议与作者署名
 
-MIT License © 2026 Keyang Lei (雷可扬) · Dayan Systems (成都大衍千机科技有限公司) · [https://dayanqianji.com](https://dayanqianji.com)
+MIT License © 2026 Keyang Lei (雷可扬) · 49Grid · 大衍千机 (成都大衍千机科技有限公司) · [https://dayanqianji.com](https://dayanqianji.com) · [https://49grid.com](https://49grid.com)
