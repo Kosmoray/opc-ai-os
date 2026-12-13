@@ -1,0 +1,154 @@
+[
+  {
+    "id": "C1_github_3hop_contact",
+    "description": "GitHub referral -> /cases/ (with UTMs) -> /services/geo/ -> /contact/ form submit",
+    "storage_enabled": true,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/cases/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612",
+        "referrer": "https://github.com/Kosmoray/dayan-enterprise-ai-skills"
+      },
+      {
+        "url": "https://dayanqianji.com/services/geo/",
+        "referrer": "https://dayanqianji.com/cases/"
+      },
+      {
+        "url": "https://dayanqianji.com/contact/",
+        "referrer": "https://dayanqianji.com/services/geo/"
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "landing",
+      "page": "/cases/",
+      "referrer_host": "github.com",
+      "utm_source": "github",
+      "utm_medium": "repo",
+      "utm_campaign": "geo_proof_202612"
+    }
+  },
+  {
+    "id": "C2_community_article_3hop",
+    "description": "External technical article -> /insights/ -> /services/geo/ -> /contact/",
+    "storage_enabled": true,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/insights/coze-dify-erp-integration/",
+        "referrer": "https://zhuanlan.zhihu.com/p/example"
+      },
+      {
+        "url": "https://dayanqianji.com/services/geo/",
+        "referrer": "https://dayanqianji.com/insights/coze-dify-erp-integration/"
+      },
+      {
+        "url": "https://dayanqianji.com/contact/",
+        "referrer": "https://dayanqianji.com/services/geo/"
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "landing",
+      "page": "/insights/coze-dify-erp-integration/",
+      "referrer_host": "zhuanlan.zhihu.com",
+      "utm_source": "",
+      "utm_medium": "",
+      "utm_campaign": ""
+    }
+  },
+  {
+    "id": "C3_no_overwrite_and_param_whitelist",
+    "description": "Later internal hops with extra query params must not overwrite first touch or leak non-UTM params",
+    "storage_enabled": true,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/en/services/?utm_source=perplexity&utm_medium=citation&utm_campaign=export_geo&q=secret_query&email=dropme",
+        "referrer": "https://www.perplexity.ai/search/example"
+      },
+      {
+        "url": "https://dayanqianji.com/products/geo-box/?utm_source=internal_banner",
+        "referrer": "https://dayanqianji.com/en/services/"
+      },
+      {
+        "url": "https://dayanqianji.com/en/contact/",
+        "referrer": "https://dayanqianji.com/products/geo-box/"
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "landing",
+      "page": "/en/services/",
+      "referrer_host": "www.perplexity.ai",
+      "utm_source": "perplexity",
+      "utm_medium": "citation",
+      "utm_campaign": "export_geo"
+    }
+  },
+  {
+    "id": "C4_geo_intake_direct_with_buyer_question",
+    "description": "GEO intake form preserves buyer question, website URL, and first touch together",
+    "storage_enabled": true,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/products/geo-box/?utm_source=wechat_mp&utm_medium=article&utm_campaign=geo_self_diag_202612",
+        "referrer": "https://mp.weixin.qq.com/s/example"
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "landing",
+      "page": "/products/geo-box/",
+      "referrer_host": "mp.weixin.qq.com",
+      "utm_source": "wechat_mp",
+      "utm_medium": "article",
+      "utm_campaign": "geo_self_diag_202612"
+    }
+  },
+  {
+    "id": "C5_fresh_tab_isolation",
+    "description": "Independent browser tab direct entry must not inherit previous tab state",
+    "storage_enabled": true,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/en/contact/",
+        "referrer": ""
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "landing",
+      "page": "/en/contact/",
+      "referrer_host": "",
+      "utm_source": "",
+      "utm_medium": "",
+      "utm_campaign": ""
+    }
+  },
+  {
+    "id": "C6_storage_disabled_honest_fallback",
+    "description": "When sessionStorage is blocked, record previous_page honestly and never fabricate first touch",
+    "storage_enabled": false,
+    "hops": [
+      {
+        "url": "https://dayanqianji.com/cases/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612",
+        "referrer": "https://github.com/Kosmoray/dayan-enterprise-ai-skills"
+      },
+      {
+        "url": "https://dayanqianji.com/services/geo/",
+        "referrer": "https://dayanqianji.com/cases/"
+      },
+      {
+        "url": "https://dayanqianji.com/contact/",
+        "referrer": "https://dayanqianji.com/services/geo/"
+      }
+    ],
+    "expect_legacy_has_first_touch": false,
+    "expect_fixed": {
+      "evidence": "previous_page",
+      "page": "/services/geo/",
+      "referrer_host": "dayanqianji.com",
+      "utm_source": "",
+      "utm_medium": "",
+      "utm_campaign": ""
+    }
+  }
+]
