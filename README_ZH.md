@@ -66,6 +66,8 @@ npx -y skills add Kosmoray/opc-ai-os --skill dayan-humanize-pro
 
 ## 🧮 16 把零依赖 Python 标准库精算与排雷器（`scripts/`）
 
+[离线复算这笔阀门报价](./examples/valve-quote/)，看同一笔调机费怎样影响 15 件的订单。也可以[直接在线试算](https://dayanqianji.com/products/quote-guard/?utm_source=github&utm_medium=repo&utm_campaign=quote#sim-s02)。
+
 全部基于 **Python 3.9+ 纯标准库**编写（零第三方 pip 包、零 API Key、离线毫秒级可跑，12 把行业精算器均支持 `--demo` 实测报表与 `--json` 管道输出）：
 
 | 脚本路径 | 适用领域 | 确定性核算 / 阻断内容 |
