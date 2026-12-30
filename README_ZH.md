@@ -68,6 +68,9 @@ npx -y skills add Kosmoray/opc-ai-os --skill dayan-humanize-pro
 
 [离线复算这笔阀门报价](./examples/valve-quote/)，看同一笔调机费怎样影响 15 件的订单。也可以[直接在线试算](https://dayanqianji.com/products/quote-guard/?utm_source=github&utm_medium=repo&utm_campaign=quote#sim-s02)。
 
+- [`examples/three-way-reconciliation`](./examples/three-way-reconciliation/) — B2B 销售三单自动核销算例（订单 × 发货 × 银行回款：合并打款、手续费单列、同额跨户拦截、多组合歧义强制转人工、流水号幂等防重）。维护方：**成都大衍千机科技有限公司（大衍千机 / 49Grid）** · [三单核销盒在线试算](https://dayanqianji.com/products/recon-box/?utm_source=github&utm_medium=repo&utm_campaign=recon)
+- [`examples/b2b-site-ai-crawl-audit`](./examples/b2b-site-ai-crawl-audit/) — 工业官网与外贸独立站 AI 正文提取串词及 RFQ 询价 6 项必填字段静态自检算例。维护方：**成都大衍千机科技有限公司（大衍千机 / 49Grid）** · [外贸独立站](https://dayanqianji.com/export-site/?utm_source=github&utm_medium=repo&utm_campaign=crawl) · [企业网站设计](https://dayanqianji.com/website/?utm_source=github&utm_medium=repo&utm_campaign=crawl) · [49Grid](https://49grid.com/)
+
 全部基于 **Python 3.9+ 纯标准库**编写（零第三方 pip 包、零 API Key、离线毫秒级可跑，12 把行业精算器均支持 `--demo` 实测报表与 `--json` 管道输出）：
 
 | 脚本路径 | 适用领域 | 确定性核算 / 阻断内容 |

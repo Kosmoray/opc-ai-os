@@ -1,0 +1,58 @@
+{
+  "description": "Synthetic B2B three-way reconciliation dataset (MIT, zero customer PII)",
+  "fee_tolerance_cents": 500,
+  "orders": [
+    {"order_id": "SO-101", "customer": "Alpha Valve Co.", "signed": true, "amount_cents": 1900000},
+    {"order_id": "SO-102", "customer": "Alpha Valve Co.", "signed": true, "amount_cents": 3000000},
+    {"order_id": "SO-201", "customer": "Beta Pump Ltd.", "signed": true, "amount_cents": 1260000},
+    {"order_id": "SO-202", "customer": "Gamma Pipe Inc.", "signed": true, "amount_cents": 1260000},
+    {"order_id": "SO-301", "customer": "Delta Gear Co.", "signed": true, "amount_cents": 1000000},
+    {"order_id": "SO-302", "customer": "Delta Gear Co.", "signed": true, "amount_cents": 2000000},
+    {"order_id": "SO-303", "customer": "Delta Gear Co.", "signed": true, "amount_cents": 3000000},
+    {"order_id": "SO-401", "customer": "Epsilon Electric", "signed": false, "amount_cents": 1500000}
+  ],
+  "bank_transactions": [
+    {
+      "txn_id": "TXN-A001",
+      "payer": "Alpha Valve Co.",
+      "amount_cents": 4899650,
+      "remittance_orders": ["SO-101", "SO-102"],
+      "fee_voucher_verified": true,
+      "fee_owner_order": "SO-102",
+      "payer_verified": true
+    },
+    {
+      "txn_id": "TXN-A001",
+      "payer": "Alpha Valve Co.",
+      "amount_cents": 4899650,
+      "remittance_orders": ["SO-101", "SO-102"],
+      "fee_voucher_verified": true,
+      "fee_owner_order": "SO-102",
+      "payer_verified": true
+    },
+    {
+      "txn_id": "TXN-B002",
+      "payer": "Personal Account #8821",
+      "amount_cents": 1260000,
+      "remittance_orders": [],
+      "fee_voucher_verified": false,
+      "payer_verified": false
+    },
+    {
+      "txn_id": "TXN-C003",
+      "payer": "Delta Gear Co.",
+      "amount_cents": 3000000,
+      "remittance_orders": [],
+      "fee_voucher_verified": false,
+      "payer_verified": true
+    },
+    {
+      "txn_id": "TXN-D004",
+      "payer": "Epsilon Electric",
+      "amount_cents": 1500000,
+      "remittance_orders": ["SO-401"],
+      "fee_voucher_verified": false,
+      "payer_verified": true
+    }
+  ]
+}
